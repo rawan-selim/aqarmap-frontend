@@ -5,6 +5,12 @@ export function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
+  // [Member 3] Check role from AuthContext user payload for Admin link visibility
+  const isAdmin =
+    user?.role === 1 ||
+    user?.role === "1" ||
+    (typeof user?.role === "string" && user.role.toLowerCase() === "admin");
+
   const handleLogout = () => {
     logout();
     navigate("/login");
@@ -24,11 +30,14 @@ export function Navbar() {
       </Link>
 
       <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-        <Link to="/">Properties</Link>
+        <Link to="/catalog">Properties</Link>
 
         {isAuthenticated ? (
           <>
             <Link to="/favorites">Favorites</Link>
+            <Link to="/my-appointments">My Appointments</Link>
+            {/* [Member 3] Show Admin Dashboard link only for admin accounts */}
+            {isAdmin && <Link to="/admin">Admin</Link>}
             <span>Hi, {user?.fullName}</span>
             <button type="button" onClick={handleLogout}>
               Logout

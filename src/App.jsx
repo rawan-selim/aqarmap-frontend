@@ -5,14 +5,20 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
 import { Favorites } from "./pages/Favorites";
+import Catalog from "./pages/Catalog";
+import PropertyDetails from "./pages/PropertyDetails";
+import MyAppointments from "./pages/MyAppointments";
+// [Member 3] Import AdminDashboard page
+import { AdminDashboard } from "./pages/AdminDashboard";
+import "./theme.css";
 
 function HomePlaceholder() {
   return (
     <div style={{ maxWidth: "800px", margin: "32px auto", padding: "0 16px" }}>
       <h2>Welcome to Aqarmap</h2>
       <p>
-        Browse listings or open your <Link to="/favorites">Favorites</Link>{" "}
-        list.
+        Browse <Link to="/catalog">Properties</Link> or open your{" "}
+        <Link to="/favorites">Favorites</Link> list.
       </p>
     </div>
   );
@@ -27,11 +33,30 @@ export default function App() {
           <Route path="/" element={<HomePlaceholder />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/properties/:id" element={<PropertyDetails />} />
+          <Route
+            path="/my-appointments"
+            element={
+              <ProtectedRoute>
+                <MyAppointments />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/favorites"
             element={
               <ProtectedRoute>
                 <Favorites />
+              </ProtectedRoute>
+            }
+          />
+          {/* [Member 3] Protected /admin route restricted to Admin role */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />
