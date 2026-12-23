@@ -11,15 +11,17 @@ import MyAppointments from "./pages/MyAppointments";
 // [Member 3] Import AdminDashboard page
 import { AdminDashboard } from "./pages/AdminDashboard";
 import "./theme.css";
+import AboutUs from './components/AboutUs';
 
 function HomePlaceholder() {
   return (
-    <div style={{ maxWidth: "800px", margin: "32px auto", padding: "0 16px" }}>
-      <h2>Welcome to Aqarmap</h2>
+    <div className="container my-4 text-center">
+      <h2 className="text-dark">Welcome to Aqarmap</h2>
       <p>
         Browse <Link to="/catalog">Properties</Link> or open your{" "}
         <Link to="/favorites">Favorites</Link> list.
       </p>
+      <AboutUs />
     </div>
   );
 }
