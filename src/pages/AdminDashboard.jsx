@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { adminApi } from "../services/adminApi";
 import { resolveImageUrl } from "../services/api";
+import ReportsPanel from "../components/ReportsPanel";
+import InsightsPanel from "../components/InsightsPanel";
 
 const PROPERTY_STATUS = {
   Available: 1,
@@ -228,6 +230,8 @@ formData.append("Neighborhood", form.neighborhood);
             </section>
           )}
 
+<ReportsPanel stats={stats} appointments={appointments} />
+<InsightsPanel />
           <section className="admin-section">
             <h3>
               {editingId !== null

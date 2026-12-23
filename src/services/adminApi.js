@@ -13,4 +13,5 @@ export const adminApi = {
   getAppointments: () => api.get("/admin/appointments"),
   updateAppointmentStatus: (id, status) =>
     api.patch(`/admin/appointments/${id}/status`, { status }),
+    getInsights: (sortBy) => api.get("/admin/insights", { params: { sortBy } }),
 };

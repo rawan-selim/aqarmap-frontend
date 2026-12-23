@@ -14,6 +14,17 @@ function Catalog() {
   const [pageNumber, setPageNumber] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+//next bloxk added by member3
+    const resetFilters = () => {
+    setSearch('');
+    setCity('');
+    setNeighborhood('');
+    setMinPrice('');
+    setMaxPrice('');
+    setStatus('');
+    setBedrooms('');
+    setPageNumber(1);
+  };
 
   useEffect(() => {
     let active = true;
@@ -128,7 +139,13 @@ function Catalog() {
             <option value="Rented">Rented</option>
           </select>
         </div>
+         <div className="col-12 col-md-auto">
+          <button type="button" className="btn btn-outline-secondary" onClick={resetFilters}>
+            Reset
+          </button>
+        </div>
       </div>
+             
 
       {loading && <p>Loading properties...</p>}
       {error && <div className="alert alert-danger">{error}</div>}
