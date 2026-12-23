@@ -132,7 +132,7 @@ export function Favorites() {
                 <h3 style={{ margin: "0 0 6px 0" }}>{item.title}</h3>
                 <p style={{ margin: "0 0 4px 0" }}>
                   <strong>Price:</strong> {item.price} |{" "}
-                  <strong>Location:</strong> {item.location}
+                  <strong>Location:</strong> {item.neighborhood}, {item.city}
                 </p>
                 <p style={{ margin: 0 }}>
                   <strong>Area:</strong> {item.area} m² |{" "}
